@@ -77,7 +77,7 @@ public class SampleTest {
 
         given().spec(getRequestSpec())
                 .get("/").
-                then().assertThat().body("[0].courses[0]", equalTo("Master of Design")).spec(getResponseSpec());
+                then().assertThat().body("[0].courses[0]", equalTo("Associate Degree in Nursing")).spec(getResponseSpec());
     }
     /*Simple Get Request with path param */
     @Test
@@ -118,14 +118,14 @@ public class SampleTest {
         /*Hard Assertiond*/
 
         Assert.assertEquals(studentResponse.getId(),"0");
-        Assert.assertEquals(studentResponse.getFirstName(),"Isabel");
-        Assert.assertEquals(studentResponse.getLastName(),"Schumm");
+        Assert.assertEquals(studentResponse.getFirstName(),"Lucio");
+        Assert.assertEquals(studentResponse.getLastName(),"Bogisich");
 
 
         SoftAssert softAssert=new SoftAssert();
         softAssert.assertEquals(studentResponse.getId(),"0");
-        softAssert.assertEquals(studentResponse.getFirstName(),"Isabel");
-        softAssert.assertEquals(studentResponse.getLastName(),"Schumm");
+        softAssert.assertEquals(studentResponse.getFirstName(),"Lucio");
+        softAssert.assertEquals(studentResponse.getLastName(),"Bogisich");
         softAssert.assertAll();
     }
     /*Soft Assertions*/
