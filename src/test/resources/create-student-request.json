@@ -1,0 +1,18 @@
+{
+    "firstName": "Jawad",
+    "lastName": "Khan",
+    "country": "Pakistan",
+    "courses": [
+      "Master of Medicine",
+      "Associate Degree in Law",
+      "Master of Education"
+    ],
+    "admissionDate": "Sat Oct 13 23:34:11 PKT 1990",
+    "address": "1184 Paucek Key, Dickitown, MI 11826-3752",
+    "city": "Lednertown",
+    "mobile": "1-731-227-4026 x0347",
+    "description": "Dolorem aperiam sed tenetur voluptas voluptate explicabo. Cupiditate incidunt quasi commodi. Rerum voluptas enim omnis. Est quis qui.",
+    "programme": "Bachelor of Forensic Science",
+    "age": "24",
+    "email": "anthony.ullrich@gmail.com"
+  }
