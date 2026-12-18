@@ -45,29 +45,25 @@ public class StudentCreationStepDef extends Base {
     }
 
     @When("I make a POST request")
-    public void i_make_a_post_request() throws IOException {
-
+    public void postRequest() throws IOException {
         response = invokeService(studentRequest, URL_POST_STUDENT_API);
 
-
-
     }
-
     @Then("I verify response status code as (\\d+)$")
-    public void i_verify_response_status_code_as(int statusCode) throws IOException {
+    public void VerifyStatusCode(int statusCode) throws IOException {
 
         validateStudentCreation(studentRequest, response, statusCode);
     }
 
     @And("I make a GET request to validate created student data")
-    public void iMakeAGETRequestToValidateCreatedStdentData() throws IOException {
+    public void ValidateStudentData() throws IOException {
    response=   invokeService(getParams(response),URL_GET_STUDENT_API);
    validateStudentCreation(studentRequest, response, response.statusCode());
 
     }
 
     @Then("I again verify response status code as {int}")
-    public void iAgainVerifyResponseStatusCodeAs(int statusCode) throws IOException {
+    public void VerifyResponseStatusCode(int statusCode) throws IOException {
         // Write code here that turns the phrase above into concrete actions
         validateStatuscode(response.statusCode(), statusCode);
     }
