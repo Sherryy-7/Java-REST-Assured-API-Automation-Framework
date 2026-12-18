@@ -13,7 +13,7 @@ public class StudentValidator {
 
     public static void validateStudentCreation(StudentRequest actual, Response expected, int statusCode) throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
-        Assert.assertEquals(expected.statusCode(), 201);
+        Assert.assertEquals(expected.statusCode(), statusCode);
         StudentResponse studentResponseExpected = objectMapper.readValue(expected.asString(),StudentResponse.class);
         Assert.assertEquals(actual.getFirstName(), studentResponseExpected .getFirstName());
         Assert.assertEquals(actual.getLastName(), studentResponseExpected .getLastName());

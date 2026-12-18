@@ -20,4 +20,5 @@ Feature: This file contains different types of Cucumber BDD style test scenarios
 
     When I make a POST request
     Then I verify response status code as 201
-    And I make a GET request to validate created stdent data
+    And I make a GET request to validate created student data
+    Then I again verify response status code as 200

@@ -3,6 +3,7 @@ package cucumber.stepdef;
 
 import cucumber.request.StudentRequest;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
@@ -16,6 +17,7 @@ import static cucumber.common.CommonMethods.getParams;
 import static cucumber.common.Constants.URL_GET_STUDENT_API;
 import static cucumber.common.Constants.URL_POST_STUDENT_API;
 import static cucumber.datageneration.StudentDataGeneration.getStudentRequest;
+import static cucumber.validation.CommonValidation.validateStatuscode;
 import static cucumber.validation.StudentValidator.validateStudentCreation;
 
 public class StudentCreationStepDef extends Base {
@@ -57,9 +59,16 @@ public class StudentCreationStepDef extends Base {
         validateStudentCreation(studentRequest, response, statusCode);
     }
 
-    @And("I make a GET request to validate created stdent data")
+    @And("I make a GET request to validate created student data")
     public void iMakeAGETRequestToValidateCreatedStdentData() throws IOException {
-invokeService(getParams(response),URL_GET_STUDENT_API);
+   response=   invokeService(getParams(response),URL_GET_STUDENT_API);
+   validateStudentCreation(studentRequest, response, response.statusCode());
 
+    }
+
+    @Then("I again verify response status code as {int}")
+    public void iAgainVerifyResponseStatusCodeAs(int statusCode) throws IOException {
+        // Write code here that turns the phrase above into concrete actions
+        validateStatuscode(response.statusCode(), statusCode);
     }
 }
