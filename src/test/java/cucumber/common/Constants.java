@@ -4,6 +4,11 @@ package cucumber.common;
 import io.restassured.http.Method;
 
 public class Constants {
+    /*Configuration*/
+    public static final String SERVER_HOST = "server.url";
+    public static final String SERVER_POST = "server.port";
+
+
     /*HTTP*/
     public static final String OPERATION_POST = "POST";
     public static final String OPERATION_GET = "GET";
@@ -19,8 +24,8 @@ public class Constants {
     public static final String HEADER_CONTENT_TYPE_VALUE = "Application/Json";
 
     /*URLS*/
-    public static final String URL_POST_STUDENT_API = "http://localhost:8080/api/v1/create";
-    public static final String URL_GET_STUDENT_API = "http://localhost:8080/api/v1/{Studentid}";
+    public static final String URL_POST_STUDENT_API = "url.post.create.student";
+    public static final String URL_GET_STUDENT_API = "url.get.student";
 
 
 }

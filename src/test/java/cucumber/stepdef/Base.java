@@ -1,5 +1,7 @@
 package cucumber.stepdef;
 
+import cucumber.common.PropertyReader;
+import cucumber.common.PropertyReader.*;
 import io.restassured.http.Method;
 import io.restassured.response.Response;
 
@@ -14,7 +16,7 @@ public class Base {
        return given()
                 .headers(getHeaders())
                 .body(body)
-                .post(url).then().extract().response();
+                .post(PropertyReader.getProperty(SERVER_HOST) + ":"+ PropertyReader.getProperty(SERVER_POST)  +PropertyReader.getProperty(url)).then().extract().response();
     }
 
         protected Response invokeService(Map<String,String> pathParams,String url)
@@ -24,7 +26,7 @@ public class Base {
             return given()
                         .headers(getHeaders())
                         .pathParams(pathParams)
-                        .get(url).then().extract().response();
+                        .get(PropertyReader.getProperty(SERVER_HOST) + ":"+ PropertyReader.getProperty(SERVER_POST) +  PropertyReader.getProperty(url)).then().extract().response();
 
 
     }
