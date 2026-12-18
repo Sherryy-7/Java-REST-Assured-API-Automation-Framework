@@ -1,0 +1,65 @@
+
+package cucumber.stepdef;
+
+import cucumber.request.StudentRequest;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
+import io.cucumber.java.en.Then;
+import io.restassured.http.Method;
+import io.restassured.response.Response;
+
+import java.io.IOException;
+
+import static cucumber.common.CommonMethods.getParams;
+import static cucumber.common.Constants.URL_GET_STUDENT_API;
+import static cucumber.common.Constants.URL_POST_STUDENT_API;
+import static cucumber.datageneration.StudentDataGeneration.getStudentRequest;
+import static cucumber.validation.StudentValidator.validateStudentCreation;
+
+public class StudentCreationStepDef extends Base {
+
+    private Response response;
+    private StudentRequest studentRequest;
+
+    @Given("the following student details:")
+    public void the_following_student_details(DataTable dataTable) {
+
+        studentRequest = getStudentRequest();
+
+        String firstName = studentRequest.getFirstName();
+        String lastName = studentRequest.getLastName();
+        String country = studentRequest.getCountry();
+        var courses = studentRequest.getCourses();
+        String admissionDate = studentRequest.getAdmissionDate();
+        String address = studentRequest.getAddress();
+        String city = studentRequest.getCity();
+        String mobile = studentRequest.getMobile();
+        String description = studentRequest.getDescription();
+        String programme = studentRequest.getProgramme();
+        String age = studentRequest.getAge();
+        String email = studentRequest.getEmail();
+    }
+
+    @When("I make a POST request")
+    public void i_make_a_post_request() throws IOException {
+
+        response = invokeService(studentRequest, URL_POST_STUDENT_API);
+
+
+
+    }
+
+    @Then("I verify response status code as (\\d+)$")
+    public void i_verify_response_status_code_as(int statusCode) throws IOException {
+
+        validateStudentCreation(studentRequest, response, statusCode);
+    }
+
+    @And("I make a GET request to validate created stdent data")
+    public void iMakeAGETRequestToValidateCreatedStdentData() throws IOException {
+invokeService(getParams(response),URL_GET_STUDENT_API);
+
+    }
+}

@@ -1,3 +1,5 @@
+package cucumber.response;
+
 import java.util.List;
 
 public class StudentResponse {

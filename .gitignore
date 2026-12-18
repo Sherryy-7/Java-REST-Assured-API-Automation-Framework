@@ -48,3 +48,6 @@ target/
 # IntelliJ local files
 .idea/
 *.iml
+
+# TestNG and Extent Reports generated output
+test-output/

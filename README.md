@@ -1,6 +1,6 @@
-# Java REST Assured API Automation Framework
+# Student API Automation Framework
 
-A Java-based REST API automation framework built using REST Assured, TestNG, and Cucumber BDD. The framework demonstrates API testing through reusable request specifications, data-driven test scenarios, POJO serialization/deserialization, JSON validation, and automated reporting.
+A Java-based REST API automation framework built using REST Assured, TestNG, Cucumber BDD, and Java Faker. It supports reusable API testing, dynamic test data generation, request and response handling, and Extent Reports integration.
 
 ## Tech Stack
 
@@ -9,163 +9,125 @@ A Java-based REST API automation framework built using REST Assured, TestNG, and
 | Java 21 | Programming language |
 | Maven | Build and dependency management |
 | REST Assured 5.5.6 | REST API automation |
-| TestNG 7.11.0 | Test execution and assertions |
+| TestNG 7.11.0 | Test execution |
 | Cucumber 7.15.0 | BDD and Gherkin |
-| Allure 2.33.0 | Test reporting integration |
 | Java Faker 1.0.2 | Dynamic test data generation |
 | Jackson 2.20.1 | JSON serialization and deserialization |
-| JSON Schema Validator | JSON response schema validation |
+| JSON Schema Validator | API response schema validation |
+| Extent Reports 5.1.2 | Test execution reporting |
 | Git & GitHub | Version control |
 
 ## Project Structure
 
 ```text
-API-Automation/
-├── backend/
-│   └── student-app-0.0.1-SNAPSHOT.jar
+Student-API-Automation-Framework/
 ├── src/
-│   ├── main/
-│   │   └── java/
-│   │       └── com/sj/
 │   └── test/
 │       ├── java/
-│       │   ├── runner/
-│       │   │   └── TestRunner.java
-│       │   ├── stepdefinition/
-│       │   │   ├── CucumberStepDefinition.java
-│       │   │   └── stepdefinition.java
-│       │   ├── DataGeneration.java
-│       │   ├── PostTest.java
-│       │   ├── RequestPayload.java
-│       │   ├── SampleTest.java
-│       │   ├── StudentRequest.java
-│       │   └── StudentResponse.java
+│       │   ├── cucumber/
+│       │   │   ├── common/
+│       │   │   ├── datageneration/
+│       │   │   ├── request/
+│       │   │   ├── response/
+│       │   │   ├── stepdef/
+│       │   │   └── validation/
+│       │   ├── listeners/
+│       │   │   └── ExtentReportListener.java
+│       │   └── runner/
+│       │       └── TestRunner.java
 │       └── resources/
-│           ├── test/
-│           │   ├── CucumberScenarioExample.feature
-│           │   └── login.feature
-│           └── create-student-request.json
+│           ├── Feature/
+│           │   └── CucumberScenarioExample.feature
+│           ├── META-INF/
+│           │   └── services/
+│           ├── create-student-request.json
+│           └── extent.properties
 ├── pom.xml
+├── .gitignore
 └── README.md
 ```
 
 ## Prerequisites
 
-Make sure the following are installed:
-
 - Java JDK 21
-- Apache Maven 3.9+
-- IntelliJ IDEA or another Java IDE
+- Apache Maven
+- IntelliJ IDEA
 - Git
 
-Verify Java and Maven:
+Verify Java and Maven installation:
 
 ```bash
 java -version
 mvn -version
 ```
 
-## Backend Setup
+## Framework Features
 
-This project includes a sample Student API backend JAR.
+- REST API automation using REST Assured.
+- Cucumber BDD with Gherkin feature files.
+- Cucumber integrated with TestNG.
+- Page-independent reusable API request handling.
+- Java Faker for dynamic test data generation.
+- POJO-based request and response handling.
+- JSON serialization and deserialization using Jackson.
+- HTTP status code validation.
+- Response data validation.
+- JSON Schema validation support.
+- Path parameter extraction and handling.
+- Extent Reports integration.
 
-Start the backend from the project root:
+## API Test Workflow
 
-```bash
-java -jar backend/student-app-0.0.1-SNAPSHOT.jar
-```
+The current student creation scenario covers:
 
-The application runs locally on port `8080`.
-
-### Swagger UI
-
-http://localhost:8080/swagger-ui.html
-
-### API Documentation
-
-http://localhost:8080/v2/api-docs
-
-Keep the backend running while executing API tests.
-
-## Running the Tests
-
-Run all tests using Maven:
-
-```bash
-mvn clean test
-```
-
-Alternatively, use IntelliJ IDEA's Maven Lifecycle:
-1. Run `clean`.
-2. Run `test`.
-
-## API Test Coverage
-
-The framework currently demonstrates:
-
-- GET API requests
-- POST API requests
-- HTTP status code validation
-- Response body validation
-- JSON path assertions
-- Request and response specifications
-- Path parameter handling
-- POJO-based request payloads
-- JSON file-based request payloads
-- Jackson serialization and deserialization
-- Java Faker dynamic test data
-- TestNG hard and soft assertions
-- Cucumber BDD scenarios using Gherkin
+1. Generate dynamic student data using Java Faker.
+2. Send a POST request to create a student.
+3. Validate the HTTP response status code.
+4. Extract the generated student ID from the POST response.
+5. Send a GET request using the extracted student ID.
 
 ## Cucumber BDD
 
 Feature files are maintained under:
 
-`src/test/resources/test/`
+`src/test/resources/Feature/`
 
-Current scenarios cover:
-- Retrieving student records.
-- Creating a student using data-driven Gherkin steps.
+Step definitions are maintained under:
 
-Cucumber execution is integrated with TestNG through `TestRunner.java`.
+`src/test/java/cucumber/stepdef/`
 
-## Test Reports
+Cucumber scenarios are executed through the TestNG runner:
 
-Maven Surefire generates TestNG reports in:
+`src/test/java/runner/TestRunner.java`
 
-`target/surefire-reports/`
+Run the framework through IntelliJ IDEA Maven Lifecycle or execute:
 
-Available reports include:
+```bash
+mvn clean test
+```
 
-- `index.html`
-- `emailable-report.html`
-- `testng-results.xml`
-- `TEST-TestSuite.xml`
+## Test Reporting — Extent Reports
 
-Open `target/surefire-reports/index.html` in a browser to review the TestNG execution report.
+Extent Reports integration is configured using:
 
-Allure integration is configured in the Cucumber runner and REST Assured dependencies. Allure report generation is subject to separate CLI/results verification.
+- `ExtentReportListener.java`
+- `extent.properties`
+- Extent Reports TestNG and Cucumber dependencies.
+
+Generated report output is maintained separately from source code and excluded from Git using `.gitignore`.
 
 ## Latest Test Execution
 
-**Latest verified execution: 17 December 2026**
+**Verified execution: 18 December 2026**
 
 | Metric | Result |
 |---|---:|
-| Tests executed | 15 |
-| Passed | 15 |
+| Tests executed | 1 |
+| Passed | 1 |
 | Failed | 0 |
 | Errors | 0 |
 | Skipped | 0 |
 | Build status | SUCCESS |
-
-## Future Enhancements
-
-- GitHub Actions CI/CD integration
-- Enhanced reusable API utilities
-- Expanded JSON Schema validation coverage
-- Additional positive and negative API scenarios
-- Enhanced Allure reporting and execution history
 
 ## Repository
 
